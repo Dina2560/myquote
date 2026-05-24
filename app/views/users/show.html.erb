@@ -1,0 +1,51 @@
+<% content_for :title, "User Details" %>
+
+<h1>User Details</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-8">
+        <h3><%= @user.fname %> <%= @user.lname %></h3>
+        <p class="text-muted"><%= @user.email %></p>
+      </div>
+      <div class="col-md-4 text-end">
+        <% if @user.is_admin? %>
+          <span class="badge bg-danger fs-6">Administrator</span>
+        <% else %>
+          <span class="badge bg-secondary fs-6">Standard User</span>
+        <% end %>
+        <br><br>
+        <span class="badge <%= @user.status == 'Active' ? 'bg-success' : 'bg-warning' %> fs-6">
+          <%= @user.status %>
+        </span>
+      </div>
+    </div>
+    <hr>
+    <div class="row">
+      <div class="col-md-6">
+        <strong>Number of Quotes:</strong> <%= @user.quotes.count %>
+      </div>
+      <div class="col-md-6">
+        <strong>Account Created:</strong> <%= @user.created_at.strftime("%d %B %Y") %>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-footer bg-light">
+    <% if is_administrator? %>
+      <%= link_to "Edit User", edit_user_path(@user), class: "btn btn-warning" %>
+      
+      <% if @user != current_user %>
+        <%= button_to "Delete User", @user, 
+                      method: :delete,
+                      data: { turbo_confirm: "Are you sure you want to permanently delete this user and all their quotes?" },
+                      class: "btn btn-danger",
+                      form: { data: { turbo: false } } %>
+      <% end %>
+    <% end %>
+
+    <%= link_to "Back to Users", users_path, class: "btn btn-secondary" %>
+    <%= link_to "Back to Home", root_path, class: "btn btn-outline-primary" %>
+  </div>
+</div>

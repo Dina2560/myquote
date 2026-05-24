@@ -1,0 +1,52 @@
+<%= form_with(model: @quote) do |f| %>
+  <% if @quote.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(@quote.errors.count, "error") %> prohibited this quote from being saved:</h4>
+      <ul>
+        <% @quote.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :qtext, "Quote Text" %>
+    <%= f.text_area :qtext, class: "form-control", rows: 4, placeholder: "Enter the philosophical quote here..." %>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :source_id, "Philosopher / Source" %>
+      <%= f.collection_select :source_id, Source.all.order(:fname), :id, :fname, 
+                             { prompt: "Select Philosopher (or Anonymous)" }, 
+                             class: "form-select" %>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <%= f.label :qyear, "Year (optional)" %>
+      <%= f.text_field :qyear, class: "form-control", placeholder: "e.g. 180" %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :qcom, "Comment / Context (optional)" %>
+    <%= f.text_area :qcom, class: "form-control", rows: 2, placeholder: "Any additional thoughts or context..." %>
+  </div>
+
+  <div class="mb-3 form-check">
+    <%= f.check_box :ispublic, class: "form-check-input" %>
+    <%= f.label :ispublic, "Make this quote public", class: "form-check-label" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :category_ids, "Categories (hold Ctrl/Cmd to select multiple)" %>
+    <%= f.collection_select :category_ids, Category.all.order(:catname), :id, :catname, 
+                           {}, { multiple: true, class: "form-select" } %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Create Quote", class: "btn btn-primary btn-lg" %>
+    <%= link_to "Cancel", root_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

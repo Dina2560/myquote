@@ -1,0 +1,22 @@
+<%= form_with(model: @category) do |f| %>
+  <% if @category.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(@category.errors.count, "error") %> prohibited this category from being saved:</h4>
+      <ul>
+        <% @category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :catname, "Category Name *" %>
+    <%= f.text_field :catname, class: "form-control", required: true, placeholder: "e.g. Ethics" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Create Category", class: "btn btn-success btn-lg" %>
+    <%= link_to "Cancel", categories_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

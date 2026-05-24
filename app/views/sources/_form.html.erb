@@ -1,0 +1,44 @@
+<%= form_with(model: @source) do |f| %>
+  <% if @source.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(@source.errors.count, "error") %> prohibited this philosopher from being saved:</h4>
+      <ul>
+        <% @source.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :fname, "First Name *" %>
+      <%= f.text_field :fname, class: "form-control", required: true %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= f.label :lname, "Last Name" %>
+      <%= f.text_field :lname, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :byear, "Birth Year" %>
+      <%= f.text_field :byear, class: "form-control", placeholder: "e.g. 470 BCE" %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= f.label :dyear, "Death Year" %>
+      <%= f.text_field :dyear, class: "form-control", placeholder: "e.g. 399 BCE" %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :bio, "Biography" %>
+    <%= f.text_area :bio, class: "form-control", rows: 5, placeholder: "Write a short biography..." %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Create Philosopher", class: "btn btn-success btn-lg" %>
+    <%= link_to "Cancel", sources_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

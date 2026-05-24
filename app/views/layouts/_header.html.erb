@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <%= link_to "MyQuote", root_path, class: "navbar-brand" %>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><%= link_to "Home", root_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Quotes", quotes_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Categories", categories_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Philosophers", sources_path, class: "nav-link" %></li>
+      </ul>
+
+      <!-- Search Bar -->
+      <div class="d-flex mx-3">
+        <%= form_with url: quotes_path, method: :get, class: "d-flex" do |f| %>
+          <%= f.text_field :search,
+                           placeholder: "Search quotes...",
+                           class: "form-control me-2",
+                           style: "width: 280px;" %>
+          <%= f.submit "Search", class: "btn btn-outline-light" %>
+        <% end %>
+      </div>
+
+      <ul class="navbar-nav">
+        <% if !logged_in? %>
+          <li class="nav-item"><%= link_to "Sign Up", new_user_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Sign In", login_path, class: "nav-link" %></li>
+        <% else %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <%= session[:fname] %>
+            </a>
+            <ul class="dropdown-menu">
+              <% if !is_administrator? %>
+                <li><%= link_to "My Quotes", quotes_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Add New Quote", new_quote_path, class: "dropdown-item" %></li>
+              <% end %>
+              
+              <% if is_administrator? %>
+                <li><%= link_to "Manage Users", users_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Manage Categories", categories_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Manage Philosophers", sources_path, class: "dropdown-item" %></li>
+              <% end %>
+              
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <%= button_to "Sign Out", logout_path, 
+                              method: :delete, 
+                              class: "dropdown-item text-danger",
+                              form: { data: { turbo: false } } %>
+              </li>
+            </ul>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

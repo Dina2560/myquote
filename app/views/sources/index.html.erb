@@ -1,0 +1,37 @@
+<h1>Philosophers / Sources</h1>
+
+<% if is_administrator? %>
+  <div class="mb-3">
+    <%= link_to "Add New Philosopher", new_source_path, class: "btn btn-success" %>
+  </div>
+<% end %>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  <% @sources.each do |source| %>
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= source.fname %> <%= source.lname if source.lname.present? %></h5>
+          
+          <% if source.byear.present? || source.dyear.present? %>
+            <p class="card-text text-muted">
+              <%= source.byear %> — <%= source.dyear %>
+            </p>
+          <% end %>
+
+          <% if source.bio.present? %>
+            <p class="card-text"><%= source.bio.truncate(120) %></p>
+          <% end %>
+
+          <p><strong>Quotes:</strong> <%= source.quotes.count %></p>
+        </div>
+        <div class="card-footer">
+          <%= link_to "View", source_path(source), class: "btn btn-primary btn-sm" %>
+          <% if is_administrator? %>
+            <%= link_to "Edit", edit_source_path(source), class: "btn btn-warning btn-sm" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

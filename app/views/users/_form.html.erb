@@ -1,0 +1,75 @@
+<%= form_with(model: @user) do |f| %>
+  <% if @user.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h4>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :fname, "First Name *" %>
+      <%= f.text_field :fname, class: "form-control", required: true %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= f.label :lname, "Last Name *" %>
+      <%= f.text_field :lname, class: "form-control", required: true %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :email, "Email Address *" %>
+    <%= f.email_field :email, class: "form-control", required: true %>
+  </div>
+
+  <!-- Password fields - only for new users or when changing password -->
+  <% if @user.new_record? %>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <%= f.label :password, "Password *" %>
+        <%= f.password_field :password, class: "form-control", required: true %>
+      </div>
+      <div class="col-md-6 mb-3">
+        <%= f.label :password_confirmation, "Confirm Password *" %>
+        <%= f.password_field :password_confirmation, class: "form-control", required: true %>
+      </div>
+    </div>
+  <% else %>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <%= f.label :password, "New Password (leave blank to keep current)" %>
+        <%= f.password_field :password, class: "form-control" %>
+      </div>
+      <div class="col-md-6 mb-3">
+        <%= f.label :password_confirmation, "Confirm New Password" %>
+        <%= f.password_field :password_confirmation, class: "form-control" %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Admin-only fields -->
+  <% if is_administrator? %>
+    <div class="row mt-3">
+      <div class="col-md-6 mb-3">
+        <div class="form-check">
+          <%= f.check_box :is_admin, class: "form-check-input" %>
+          <%= f.label :is_admin, "Make this user an Administrator", class: "form-check-label" %>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <%= f.label :status, "Account Status" %>
+        <%= f.select :status, [["Active", "Active"], ["Suspended", "Suspended"], ["Banned", "Banned"]], {}, class: "form-select" %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="actions mt-4">
+    <%= f.submit (@user.new_record? ? "Create Account" : "Update User"), class: "btn btn-primary btn-lg" %>
+    <%= link_to "Cancel", users_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

@@ -1,0 +1,49 @@
+<h1>Philosopher / Source Details</h1>
+
+<div class="card">
+  <div class="card-body">
+    <h3><%= @source.fname %> <%= @source.lname if @source.lname.present? %></h3>
+    
+    <% if @source.byear.present? || @source.dyear.present? %>
+      <p>
+        <strong>Years:</strong> 
+        <%= @source.byear %> - <%= @source.dyear %>
+      </p>
+    <% end %>
+
+    <% if @source.bio.present? %>
+      <div class="mt-4">
+        <strong>Biography:</strong>
+        <p><%= @source.bio %></p>
+      </div>
+    <% end %>
+
+    <div class="mt-4">
+      <strong>Number of Quotes:</strong> <%= @source.quotes.count %>
+    </div>
+  </div>
+
+  <div class="card-footer bg-light">
+    <%= link_to "Edit this Philosopher", edit_source_path(@source), class: "btn btn-warning" %>
+    <%= link_to "Back to Philosophers", sources_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<!-- Show quotes by this philosopher -->
+<% if @source.quotes.any? %>
+  <h4 class="mt-5">Quotes by <%= @source.fname %></h4>
+  <div class="row">
+    <% @source.quotes.each do |quote| %>
+      <div class="col-md-6 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <p>"<%= quote.qtext.truncate(120) %>"</p>
+          </div>
+          <div class="card-footer">
+            <%= link_to "View Quote", quote_path(quote), class: "btn btn-sm btn-outline-primary" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

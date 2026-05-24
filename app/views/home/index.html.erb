@@ -1,0 +1,52 @@
+<h1>Welcome to MyQuote</h1>
+<p class="lead">Collect, share, and discover inspiring philosophical quotes from great thinkers.</p>
+
+<h3>Latest Public Quotes</h3>
+<hr>
+
+<% if @recent_quotes && @recent_quotes.any? %>
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <% @recent_quotes.each do |quote| %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <blockquote class="blockquote">
+              <p>"<%= quote.qtext.truncate(180) %>"</p>
+            </blockquote>
+            
+            <footer class="blockquote-footer">
+              — <%= quote.source.fname %> <%= quote.source.lname if quote.source.lname.present? %>
+              <% if quote.qyear.present? %>
+                <span class="text-muted">(<%= quote.qyear %>)</span>
+              <% end %>
+            </footer>
+
+            <small class="text-muted d-block mt-2">
+              Collected by <%= quote.user.fname %> <%= quote.user.lname %>
+            </small>
+
+            <% if quote.categories.any? %>
+              <div class="mt-2">
+                <% quote.categories.each do |cat| %>
+                  <span class="badge bg-primary me-1"><%= cat.catname %></span>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="card-footer">
+            <%= link_to "View Full Quote", quote_path(quote), class: "btn btn-outline-primary btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="lead">No public quotes available yet. Be the first to add one!</p>
+<% end %>
+
+<% if logged_in? %>
+  <div class="mt-4">
+    <%= link_to "Add New Quote", new_quote_path, class: "btn btn-success btn-lg" %>
+  </div>
+<% end %>
